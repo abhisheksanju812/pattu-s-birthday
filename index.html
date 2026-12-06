@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For my Pattu ❤️ From your Ammu</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+  --pink: #ff9ac5;
+  --light: #ffe1ef;
+  --purple: #6e3b78;
+  --dark: #190c2b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle at 20% 20%, #67335e 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, #63375f 0%, transparent 40%),
+    linear-gradient(135deg, #150b29, #351735, #190d30);
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+}
+
+.screen {
+  min-height: 100vh;
+  width: 100%;
+  padding: 35px 18px;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.screen.active {
+  display: flex;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.content {
+  width: 100%;
+  max-width: 680px;
+  padding: 35px 25px;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.08);
+  backdrop-filter: blur(15px);
+  border-radius: 28px;
+  box-shadow: 0 0 45px rgba(255,125,190,.12);
+}
+
+.script {
+  font-family: 'Great Vibes', cursive;
+  color: #ffb4d5;
+  font-size: clamp(45px, 10vw, 75px);
+  text-shadow: 0 0 20px #ff7ab5;
+  line-height: 1.3;
+}
+
+h2 {
+  color: #ffd4e8;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px, 5vw, 34px);
+  margin-bottom: 18px;
+}
+
+p {
+  line-height: 1.9;
+  font-size: 15px;
+  color: #ffe7f1;
+}
+
+.small {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #ffbddb;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.btn {
+  display: inline-block;
+  margin: 13px 5px 0;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 40px;
+  background: linear-gradient(100deg, #ff81b9, #ffc4d9);
+  color: #48152e;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255,125,185,.35);
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 30px #ff82bb;
+}
+
+.secondary {
+  background: rgba(255,255,255,.12);
+  color: white;
+  border: 1px solid #ffb5d7;
+}
+
+.rose {
+  font-size: 38px;
+  margin: 12px;
+  animation: sway 3s infinite ease-in-out;
+}
+
+@keyframes sway {
+  50% { transform: rotate(15deg) scale(1.12); }
+}
+
+.glow {
+  animation: glowing 2s infinite alternate;
+}
+
+@keyframes glowing {
+  from { text-shadow: 0 0 10px #ff8fbd; }
+  to { text-shadow: 0 0 35px #ff3e9a; }
+}
+
+/* Stars */
+
+#stars, #floating {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.star {
+  position: absolute;
+  color: #ffe7a9;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.3); }
+}
+
+.floater {
+  position: absolute;
+  bottom: -50px;
+  animation: floatUp linear forwards;
+  opacity: .8;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-115vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Envelope */
+
+.envelope {
+  width: 210px;
+  height: 140px;
+  background: #f9b1d0;
+  margin: 35px auto;
+  position: relative;
+  border-radius: 5px;
+  box-shadow: 0 10px 30px #0005;
+  cursor: pointer;
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ffcae0;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  z-index: 2;
+  transition: .7s;
+  transform-origin: top;
+}
+
+.envelope.open:before {
+  transform: rotateX(180deg);
+}
+
+.envelope:after {
+  content: "💌";
+  position: absolute;
+  top: 48px;
+  left: 85px;
+  font-size: 40px;
+  z-index: 3;
+}
+
+.envelope-label {
+  position: absolute;
+  top: 110px;
+  width: 100%;
+  color: #773454;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.letter {
+  display: none;
+  padding: 25px;
+  border-radius: 18px;
+  background: linear-gradient(135deg,#fff0f5,#f8c6dc);
+  color: #67314d;
+  line-height: 2;
+  text-align: left;
+  animation: appear 1s;
+}
+
+.letter h2 {
+  color: #a53c70;
+  text-align: center;
+}
+
+.letter p {
+  color: #68334d;
+  font-size: 14px;
+}
+
+/* Cake */
+
+.cake {
+  font-size: 105px;
+  margin: 15px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-12px); }
+}
+
+.flames {
+  font-size: 25px;
+  letter-spacing: 12px;
+  margin-top: 15px;
+  animation: flicker .5s infinite alternate;
+}
+
+@keyframes flicker {
+  to { opacity: .45; transform: scale(.9); }
+}
+
+.cake-message {
+  min-height: 55px;
+  margin-top: 15px;
+}
+
+/* Gallery */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.photo {
+  aspect-ratio: 3 / 4;
+  border: 1px solid #ffc4df;
+  border-radius: 16px;
+  background: linear-gradient(145deg,#8c527f,#d77da9,#5d3c77);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 5px;
+  overflow: hidden;
+}
+
+.photo img {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo span {
+  font-size: 35px;
+}
+
+.photo small {
+  font-size: 10px;
+  margin-top: 10px;
+  color: white;
+}
+
+/* Confetti */
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  z-index: 20;
+  pointer-events: none;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.music-control {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 30;
+  background: #ff9fc9;
+  color: #48152e;
+  border: none;
+  padding: 11px 15px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.progress {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: #ff9bc6;
+  z-index: 40;
+  width: 20%;
+  transition: width .5s;
+}
+
+@media(max-width:500px) {
+  .content { padding: 28px 17px; }
+  .gallery { gap: 7px; }
+  .photo span { font-size: 26px; }
+  .photo small { font-size: 8px; }
+  .cake { font-size: 85px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<div id="floating"></div>
+<div class="progress" id="progress"></div>
+
+<button class="music-control" onclick="toggleMusic()" id="musicBtn">
+  🎵 Play Music
+</button>
+
+<audio id="music" loop>
+  <source src="romantic.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SCREEN 1: WELCOME -->
+
+<section class="screen active" id="screen1">
+  <div class="content">
+    <div class="rose">✨🤍✨</div>
+    <p class="small">A very special day • for my special person</p>
+
+    <h1 class="script glow">Happy Birthday</h1>
+    <h1 class="script">chellooo😘</h1>
+
+    <p>
+      Tonight, the stars shine a little brighter...
+      because moon🌕came down for me 🫣.
+    </p>
+
+    <br>
+    <p>Edho ennala mudinjadhu nalla illa naa adjust panniko 🤌.  </p>
+
+    <button class="btn" onclick="nextScreen(2)">
+      vaango surprise paaka polaam 🫴💌 </button>
+  </div>
+</section>
+
+<!-- SCREEN 2: LETTER -->
+
+<section class="screen" id="screen2">
+  <div class="content">
+    <p class="small">A little efforts from your Ammu</p>
+    <h2>A Letter Just For You 💌</h2>
+
+    <p>There is something I have been waiting to tell you...</p>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+      <div class="envelope-label">For my thangoo 😽</div>
+    </div>
+
+    <p id="envelopeHint">Tap the envelope to open it ✨</p>
+
+    <div class="letter" id="letter">
+      <h2>My Dear sandakaari🥰</h2>
+
+      <p>
+        wishing you the happiest birthday dee chellooo🎉💞
+        <br><br>
+
+       Request:
+        En chelloo edhukkagavum yaaru munnadiyum azha koodadhu eppavum idhe mari happyy aaah irukanum,adha kedukka naan eppavum un koodave irupan🤗.daily olunga time ku sapdu,thanni kudi🤌.veliya po modhu paathu po bathurama iru.
+        <br><br>
+
+        You make ordinary moments feel extraordinary.
+        Your smile makes everything brighter,
+        and your presence makes life more beautiful.
+        <br><br>
+ 🫣Enakku unna rommmmmmmba pudikkum 🤗unna happy aaah paathukanum nu aasa padran✨and  💯kandippa ennala mudinja varaikum rommmmba happy aah paathupan🙈.Eppavum un koodave irupan😁edhuva irundhaalum nee en kita bayapadaama share panlaaam.kovathula naan panna ellathukum sorry☹️.Once again happieeee🥳 birthday to my everything:en chelloooo😘,en vairoo💎,en thangoooo💖,en  sandakaari😽,paasakaari💗,
+paithiyakaari🩷️,en maharaani👸,my darling🌹 etc...
+        
+        romba miss panran maaah 😩.....
+        <br><br>
+
+        No matter how many birthdays pass,
+        I hope you always find a reason to smile.
+        <br><br>
+
+  💕wish you many many moreeee happy returns of the day en thangamehh🤍🥰God bless you my child 🙋
+        <br><br>
+
+        😘love you sooooo much dee papaaa 🥰🙈
+        <br>
+        <b>Forever yours, Ammu 🫴</b>
+      </p>
+    </div>
+
+    <button class="btn" onclick="nextScreen(3)">
+      Next Surprise 🎂
+    </button>
+  </div>
+</section>
+
+<!-- SCREEN 3: CAKE -->
+
+<section class="screen" id="screen3">
+  <div class="content">
+    <p class="small">Make a beautiful wish</p>
+    <h2>Your Birthday Cake 🎂</h2>
+
+    <p>Three little candles. One very special birthday baby 🤭!</p>
+
+    <div class="flames" id="flames">🔥 🔥 🔥</div>
+    <div class="cake" id="cake">🎂</div>
+
+    <button class="btn" id="blowBtn" onclick="blowCandles()">
+      Blow The Candles ✨
+    </button>
+
+    <div class="cake-message" id="cakeMessage"></div>
+
+    <button class="btn" onclick="nextScreen(4)">
+      Continue 💗
+    </button>
+  </div>
+</section>
+
+<!-- SCREEN 4: MEMORIES -->
+
+<section class="screen" id="screen4">
+  <div class="content">
+    <p class="small">Little moments, big memories</p>
+    <h2>Our Beautiful Memories 📸</h2>
+
+    <p>
+      Some moments deserve to be remembered forever.
+      Add your favourite pictures here!
+    </p>
+
+    <div class="gallery">
+
+      <div class="photo">
+        <img src="photo1.jpg" alt="Memory 1"
+             onload="this.style.display='block';this.nextElementSibling.style.display='none'"
+             onerror="this.style.display='none'">
+        <span>📷</span>
+        <small>Memory One</small>
+      </div>
+
+      <div class="photo">
+        <img src="photo2.jpg" alt="Memory 2"
+             onload="this.style.display='block';this.nextElementSibling.style.display='none'"
+             onerror="this.style.display='none'">
+        <span>💕</span>
+        <small>Memory Two</small>
+      </div>
+
+      <div class="photo">
+        <img src="photo3.jpg" alt="Memory 3"
+             onload="this.style.display='block';this.nextElementSibling.style.display='none'"
+             onerror="this.style.display='none'">
+        <span>🌹</span>
+        <small>Memory Three</small>
+      </div>
+
+    </div>
+
+    <p>Every beautiful memory has a special place. ❤️</p>
+
+    <button class="btn" onclick="nextScreen(5)">
+      One Last Surprise 🎁
+    </button>
+  </div>
+</section>
+
+<!-- SCREEN 5: FINAL -->
+
+<section class="screen" id="screen5">
+  <div class="content">
+    <div class="rose">🌹 💗 🌹</div>
+
+    <p class="small">A final little wish from your Ammu</p>
+
+    <h1 class="script glow">Pattu ❤️</h1>
+
+    <h2>May your world always sparkle!</h2>
+
+    <p>
+      May your days be filled with laughter,
+      your heart with peace,
+      and your life with countless beautiful moments.
+      <br><br>
+      Keep smiling, keep dreaming,
+      and keep being wonderfully YOU.
+    </p>
+
+    <br>
+
+    <h1 class="script">Happy Birthday!</h1>
+
+    <h2>With love, Ammu 💋</h2>
+
+    <div class="rose">✨ 🎂 💗 🎉 🌹</div>
+
+    <button class="btn" onclick="celebrate()">
+      Celebrate Again! 🎉
+    </button>
+
+    <button class="btn secondary" onclick="nextScreen(1)">
+      Start Again 🔄
+    </button>
+  </div>
+</section>
+
+<script>
+
+// CREATE STARRY BACKGROUND
+
+const stars = document.getElementById("stars");
+
+for(let i=0; i<65; i++) {
+  const star = document.createElement("div");
+  star.className = "star";
+  star.innerHTML = "✦";
+  star.style.left = Math.random()*100 + "%";
+  star.style.top = Math.random()*100 + "%";
+  star.style.fontSize = (5+Math.random()*12)+"px";
+  star.style.animationDelay = Math.random()*3+"s";
+  stars.appendChild(star);
+}
+
+// FLOATING HEARTS AND ROSES
+
+function floatingLove() {
+  const symbols = ["💗","💕","🌹","✨","❤️"];
+  const item = document.createElement("div");
+
+  item.className = "floater";
+  item.innerHTML = symbols[Math.floor(Math.random()*symbols.length)];
+  item.style.left = Math.random()*100+"vw";
+  item.style.fontSize = (15+Math.random()*20)+"px";
+  item.style.animationDuration = (5+Math.random()*5)+"s";
+
+  document.getElementById("floating").appendChild(item);
+
+  setTimeout(()=>item.remove(),10000);
+}
+
+setInterval(floatingLove,500);
+
+// SCREEN NAVIGATION
+
+function nextScreen(number) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById("screen"+number).classList.add("active");
+
+  document.getElementById("progress").style.width =
+    (number*20)+"%";
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  if(number === 5) {
+    setTimeout(celebrate,500);
+  }
+}
+
+// ENVELOPE
+
+let opened = false;
+
+function openLetter() {
+  if(opened) return;
+
+  opened = true;
+
+  document.getElementById("envelope").classList.add("open");
+
+  setTimeout(()=>{
+    document.getElementById("letter").style.display = "block";
+    document.getElementById("envelopeHint").innerText =
+      "A little message from Ammu, with love ❤️";
+    confetti();
+  },700);
+}
+
+// CAKE SURPRISE
+
+let candlesBlown = false;
+
+function blowCandles() {
+  if(candlesBlown) return;
+
+  candlesBlown = true;
+
+  document.getElementById("flames").innerHTML = "✨ ✨ ✨";
+  document.getElementById("cake").innerHTML = "🎂💖";
+
+  document.getElementById("cakeMessage").innerHTML =
+    "<h2> 🥳Heyyyyy Pattu! 🎉</h2><p>May every beautiful wish come true! ❤️</p>";
+
+  document.getElementById("blowBtn").innerText =
+    "Birthday Wish Made! 💗";
+
+  confetti();
+}
+
+// CONFETTI
+
+function confetti() {
+  const emojis = ["🎉","💗","✨","🌹","🎊","💕"];
+
+  for(let i=0;i<65;i++) {
+    const piece = document.createElement("div");
+
+    piece.className = "confetti";
+    piece.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+    piece.style.left = Math.random()*100+"vw";
+    piece.style.fontSize = (15+Math.random()*18)+"px";
+    piece.style.animationDuration = (2+Math.random()*3)+"s";
+
+    document.body.appendChild(piece);
+
+    setTimeout(()=>piece.remove(),5000);
+  }
+}
+
+function celebrate() {
+  confetti();
+}
+
+// MUSIC CONTROL
+
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+
+let musicPlaying = false;
+
+async function toggleMusic() {
+  if(!musicPlaying) {
+    try {
+      await music.play();
+      musicPlaying = true;
+      musicBtn.innerText = "⏸ Pause Music";
+    } catch(error) {
+      musicBtn.innerText = "🎵 Add romantic.mp3";
+      alert("Please add your romantic.mp3 music file in the same folder as index.html.");
+    }
+  } else {
+    music.pause();
+    musicPlaying = false;
+    musicBtn.innerText = "🎵 Play Music";
+  }
+}
+
+</script>
+
+</body>
+<html> 
